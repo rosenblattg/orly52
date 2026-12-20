@@ -259,6 +259,7 @@
             <button type="button" data-preset="2026-12-23T10:35" class="preset-btn px-2 py-1 rounded-lg bg-sand border border-gold/30 hover:bg-gold/20">10:35</button>
             <button type="button" data-preset="2026-12-23T12:50" class="preset-btn px-2 py-1 rounded-lg bg-sand border border-gold/30 hover:bg-gold/20">12:50</button>
             <button type="button" id="simResetBtn" class="px-2 py-1 rounded-lg bg-white border border-gold/40 text-rose-700 hover:bg-rose-50">איפוס לזמן אמת</button>
+            <button type="button" id="resetRevealsBtn" class="px-2 py-1 rounded-lg bg-white border border-gold/40 text-rose-700 hover:bg-rose-50">איפוס חשיפות במכשיר זה</button>
           </div>
           <label class="flex items-center gap-2 font-semibold cursor-pointer pt-1 border-t border-gold/20">
             <input type="checkbox" id="allowBypassReveal" class="rounded accent-navy" />
@@ -966,7 +967,8 @@
 
       if (allowed) {
         revealedStageIds.add(stage.id);
-        persistRevealed();
+        // חשיפה בבדיקה (עקיפת שעון / סימולציית זמן) לא נשמרת אחרי רענון
+        if (!allowBypassReveal.checked && !simEnabled.checked) persistRevealed();
         modalFeedback.className =
           'rounded-2xl p-3.5 text-sm font-semibold mb-4 leading-relaxed bg-emerald-50 text-emerald-900 border border-emerald-200';
         modalFeedback.textContent = `איזה כיף ${selectedName}! השלב של ${stage.timeText} נחשף בהצלחה 🎉`;
@@ -1038,6 +1040,13 @@
       if (isHidden) {
         renderActivityLog();
       }
+    });
+
+    document.getElementById('resetRevealsBtn').addEventListener('click', () => {
+      revealedStageIds.clear();
+      try { localStorage.removeItem(REVEALED_KEY); } catch (e) {}
+      addActivityLog('איפוס חשיפות', 'כל השלבים טושטשו מחדש במכשיר זה', 'info');
+      renderStages();
     });
 
     simResetBtn.addEventListener('click', () => {
