@@ -191,6 +191,9 @@
         <span class="shrink-0">📍</span>
         <span class="leading-snug">נקודת התחלה: <strong>08:30 | חניון רידינג</strong> (ואז תחב״צ לתל אביב)</span>
       </div>
+      <button type="button" id="changeNameBtn" class="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-navy bg-white/80 border border-gold/40 rounded-full px-3 py-1.5 min-h-[36px] hover:bg-gold/15 transition">
+        <span>👤</span><span>שלום, <span id="currentNameLabel">אורלי</span></span><span class="text-gold">·</span><span class="underline">שינוי שם</span>
+      </button>
       <div id="weatherBox" class="mt-3 flex items-center gap-3 bg-white/80 border border-gold/35 rounded-2xl px-3.5 py-2.5 text-right">
         <span class="text-xs text-navy/60">טוען תחזית מזג אוויר...</span>
       </div>
@@ -747,6 +750,7 @@
     const closeRevealBtn = document.getElementById('closeRevealBtn');
     // השם שנבחר בכניסה לדף (ברירת מחדל: אורלי)
     let CURRENT_NAME = 'אורלי';
+    let nameChosenOnce = false;
 
     const toggleSimBtn = document.getElementById('toggleSimBtn');
     const simDrawer = document.getElementById('simDrawer');
@@ -1001,7 +1005,7 @@
      * מודאל השם בכניסה לדף
      */
     function openNameModal() {
-      nameSelect.value = 'אורלי';
+      nameSelect.value = CURRENT_NAME;
       nameModal.classList.remove('hidden');
       nameModal.classList.add('flex');
       setTimeout(() => { try { nameSelect.focus(); nameSelect.select(); } catch (e) {} }, 60);
@@ -1015,11 +1019,19 @@
     function confirmName() {
       // שם חופשי; ריק = אורלי. מסירים תווים שעלולים לשבור את התצוגה
       const n = (nameSelect.value || '').replace(/[<>&"'`]/g, '').trim().slice(0, 30);
+      const prev = CURRENT_NAME;
       CURRENT_NAME = n || 'אורלי';
       closeNameModal();
-      addActivityLog('כניסה לדף', `שם: ${CURRENT_NAME}`, 'info');
+      const label = document.getElementById('currentNameLabel');
+      if (label) label.textContent = CURRENT_NAME;
+      if (nameChosenOnce) {
+        if (prev !== CURRENT_NAME) addActivityLog('שינוי שם', `מ-${prev} ל-${CURRENT_NAME}`, 'info');
+      } else {
+        addActivityLog('כניסה לדף', `שם: ${CURRENT_NAME}`, 'info');
+      }
+      nameChosenOnce = true;
       const bf = document.getElementById('blessingFrom');
-      if (bf && !bf.value) bf.value = CURRENT_NAME;
+      if (bf && (!bf.value || bf.value === prev)) bf.value = CURRENT_NAME;
     }
 
     function showReveal(html, cls) {
@@ -1420,6 +1432,7 @@
 
     // מאזיני מודאל
     confirmNameBtn.addEventListener('click', confirmName);
+    document.getElementById('changeNameBtn').addEventListener('click', openNameModal);
     nameSelect.addEventListener('keydown', (e) => { if (e.key === 'Enter') confirmName(); });
     closeRevealBtn.addEventListener('click', closeReveal);
     revealModal.addEventListener('click', (e) => {
