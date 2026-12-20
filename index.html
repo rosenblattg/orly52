@@ -71,6 +71,8 @@
         inset 0 0 0 1px rgba(184, 139, 58, 0.35);
     }
 
+    .star-btn { font-size: 26px; line-height: 1; color: #D8C9A8; background: none; border: 0; cursor: pointer; padding: 2px; min-width: 34px; min-height: 34px; }
+    .star-btn.on { color: #B88B3A; }
     @keyframes popIn {
       0% { transform: scale(0.94) translateY(8px); opacity: 0; }
       100% { transform: scale(1) translateY(0); opacity: 1; }
@@ -379,7 +381,7 @@
         placeholder="••••"
         class="w-full rounded-xl border border-gold/60 bg-white px-4 py-2.5 text-center text-lg tracking-[0.35em] font-bold text-navy focus:outline-none focus:ring-2 focus:ring-gold mb-2"
       />
-      <p id="adminPinError" class="hidden text-xs text-rose-700 font-semibold mb-3 text-center">קוד שגוי, נסה שוב.</p>
+      <p id="adminPinError" class="hidden text-sm text-rose-700 font-bold mb-3 text-center leading-snug">אורלי, עד כמה נמוך את יורדת? לנסות להיכנס כמנהל?! 😏</p>
       <div class="flex gap-2">
         <button
           type="button"
@@ -424,10 +426,19 @@
         timeText: '11:00',
         start: new Date(2026, 11, 23, 11, 0, 0),
         title: 'שוטטות רומנטית בלב העיר',
-        location: 'הליכה נינוחה בין השדרות והסמטאות',
+        location: 'מסלול רגלי מהנורמן לספא · כ-3 ק״מ · כשעתיים עם עצירות',
         icon: '🌿',
         image: 'https://images.unsplash.com/photo-1544971587-b842c27f8e14?auto=format&fit=crop&w=600&q=80',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Rothschild+Boulevard+Tel+Aviv',
+        mapUrl: 'https://www.google.com/maps/dir/?api=1&origin=The+Norman+Hotel+23+Nachmani+St+Tel+Aviv&destination=Spa+3030+6+Reines+St+Tel+Aviv&waypoints=Bialik+Square+Tel+Aviv%7CRothschild+Blvd+46+Tel+Aviv%7CHabima+Square+Tel+Aviv%7CDizengoff+Square+Tel+Aviv&travelmode=walking',
+        mapLabel: 'מסלול הליכה ב-Google Maps',
+        route: [
+          { time: '11:00', name: 'יציאה מהנורמן', note: 'רח׳ נחמני 23, יוצאים רגלית לכיוון אלנבי' },
+          { time: '11:15', name: 'כיכר ביאליק', note: 'עצירת חובה! בית העירייה הישן, מזרקת הפסיפס ובתי הבאוהאוס. תמונה זוגית ליד המזרקה', must: true },
+          { time: '11:45', name: 'שדרות רוטשילד', note: 'הליכה צפונה בין הפיקוסים, קפה בקיוסק בשדרה' },
+          { time: '12:20', name: 'כיכר הבימה וגן יעקב', note: 'הפסקה קצרה על הספסלים' },
+          { time: '12:45', name: 'כיכר דיזנגוף', note: 'מזרקת האש והמים, משם כמה דקות לספא' },
+          { time: '13:05', name: 'ספא 3030', note: 'רח׳ ריינס 6, מגיעים כ-10 דקות לפני החמאם' },
+        ],
       },
       {
         id: 'hammam',
@@ -462,7 +473,13 @@
     ];
 
     // מצב ריצה של שלבים שנחשפו והשלב שנבחר במודאל
-    const revealedStageIds = new Set();
+    const REVEALED_KEY = 'orly52_revealed';
+    let revealedSaved = [];
+    try { revealedSaved = JSON.parse(localStorage.getItem(REVEALED_KEY) || '[]') || []; } catch (e) { revealedSaved = []; }
+    const revealedStageIds = new Set(revealedSaved);
+    function persistRevealed() {
+      try { localStorage.setItem(REVEALED_KEY, JSON.stringify([...revealedStageIds])); } catch (e) {}
+    }
     let activeStageId = null;
 
     // אלמנטים מה-DOM
@@ -745,6 +762,69 @@
       }
     }
 
+    // ===== מסלול רגלי =====
+    function renderRoute(route) {
+      return `
+        <ol class="mt-2 space-y-1.5 border-r-2 border-gold/40 pr-3">
+          ${route.map((r) => `
+            <li class="text-xs leading-snug ${r.must ? 'bg-goldLight/40 border border-gold/50 rounded-lg p-2' : ''}">
+              <span class="font-extrabold tabular-nums">${r.time}</span>
+              <span class="font-bold"> · ${r.name}</span>
+              ${r.must ? '<span class="mr-1 text-[10px] font-extrabold bg-navy text-goldLight px-1.5 py-0.5 rounded-full">עצירת חובה</span>' : ''}
+              <div class="text-navy/70">${r.note}</div>
+            </li>`).join('')}
+        </ol>`;
+    }
+
+    // ===== דירוג ומשוב לכל שלב =====
+    const FEEDBACK_KEY = 'orly52_feedback';
+    let feedbackStore = {};
+    try { feedbackStore = JSON.parse(localStorage.getItem(FEEDBACK_KEY) || '{}') || {}; } catch (e) { feedbackStore = {}; }
+    const draftStars = {};
+
+    function escapeHtml(t) {
+      return String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function renderFeedback(stage) {
+      const saved = feedbackStore[stage.id] || {};
+      const stars = draftStars[stage.id] ?? saved.stars ?? 0;
+      return `
+        <div class="mt-3 pt-3 border-t border-gold/25 space-y-2" data-feedback="${stage.id}">
+          <div class="text-xs font-bold text-navy">איך היה? דרגו את החוויה</div>
+          <div class="flex items-center gap-0.5" dir="ltr" style="justify-content:flex-end">
+            ${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="star-btn ${n <= stars ? 'on' : ''}" data-stage="${stage.id}" data-star="${n}" aria-label="${n} כוכבים">★</button>`).join('')}
+          </div>
+          <textarea id="fb-${stage.id}" rows="2" maxlength="500" placeholder="מה הכי אהבתם? איך המקום, האוכל, האווירה..." class="w-full rounded-xl border border-gold/40 bg-white px-3 py-2 text-base sm:text-sm text-navy focus:outline-none focus:ring-2 focus:ring-gold">${escapeHtml(saved.text || '')}</textarea>
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" class="save-fb-btn rounded-lg bg-navy text-goldLight font-bold text-xs px-3 py-2 min-h-[36px]" data-stage="${stage.id}">שמירת משוב</button>
+            ${saved.savedAt ? `<span class="text-[11px] text-emerald-700 font-semibold">נשמר ✓ ${escapeHtml(saved.savedAt)}</span>` : ''}
+          </div>
+        </div>`;
+    }
+
+    function saveFeedback(stageId) {
+      const stage = STAGES.find((s) => s.id === stageId);
+      const ta = document.getElementById('fb-' + stageId);
+      const text = ta ? ta.value.trim() : '';
+      const prev = feedbackStore[stageId] || {};
+      const stars = draftStars[stageId] ?? prev.stars ?? 0;
+      if (!stars && !text) return;
+      feedbackStore[stageId] = {
+        stars,
+        text,
+        savedAt: new Date().toLocaleString('he-IL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }),
+      };
+      try { localStorage.setItem(FEEDBACK_KEY, JSON.stringify(feedbackStore)); } catch (e) {}
+      delete draftStars[stageId];
+      addActivityLog(
+        'משוב על שלב',
+        `שלב: ${stage.timeText} (${stage.title}) | דירוג: ${'★'.repeat(stars)}${'☆'.repeat(5 - stars)} (${stars}/5)${text ? ' | "' + escapeHtml(text) + '"' : ''}`,
+        'success'
+      );
+      renderStages();
+    }
+
     /**
      * מרנדר את כרטיסי השלבים. כפתור "חשיפה" תמיד פעיל ולחיץ.
      */
@@ -786,11 +866,13 @@
                     class="inline-flex items-center gap-1 mt-1.5 text-xs font-bold text-navy bg-sand/90 hover:bg-gold/25 border border-gold/40 px-2.5 py-1 rounded-lg transition"
                   >
                     <span>📍</span>
-                    <span>ניווט ב-Google Maps</span>
+                    <span>${stage.mapLabel || 'ניווט ב-Google Maps'}</span>
                   </a>
                 </div>
               </div>
+              ${stage.route ? renderRoute(stage.route) : ''}
             </div>
+            ${isRevealed ? renderFeedback(stage) : ''}
           </div>
           <button
             type="button"
@@ -810,6 +892,22 @@
           const id = btn.getAttribute('data-stage-id');
           openNameModal(id);
         });
+      });
+
+      // כוכבי דירוג ושמירת משוב
+      document.querySelectorAll('.star-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-stage');
+          const ta = document.getElementById('fb-' + id);
+          const typed = ta ? ta.value : null;
+          draftStars[id] = Number(btn.getAttribute('data-star'));
+          renderStages();
+          const ta2 = document.getElementById('fb-' + id);
+          if (ta2 && typed !== null) ta2.value = typed;
+        });
+      });
+      document.querySelectorAll('.save-fb-btn').forEach((btn) => {
+        btn.addEventListener('click', () => saveFeedback(btn.getAttribute('data-stage')));
       });
 
       // עדכון תווית מצב זמן
@@ -837,6 +935,7 @@
 
       if (allowed) {
         revealedStageIds.add(stage.id);
+        persistRevealed();
         modalFeedback.className =
           'rounded-2xl p-3.5 text-sm font-semibold mb-4 leading-relaxed bg-emerald-50 text-emerald-900 border border-emerald-200';
         modalFeedback.textContent = `איזה כיף ${selectedName}! השלב של ${stage.timeText} נחשף בהצלחה 🎉`;
