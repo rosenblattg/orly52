@@ -900,10 +900,16 @@
         sendRemote(e);
       }
     }
-    fetch('https://api.ipify.org?format=json')
-      .then((r) => r.json())
-      .then((d) => setClientIp(d && d.ip ? d.ip : 'לא זמין'))
-      .catch(() => setClientIp('לא זמין'));
+    (async () => {
+      const sources = ['https://api64.ipify.org?format=json', 'https://ipapi.co/json/', 'https://api.ipify.org?format=json'];
+      for (const url of sources) {
+        try {
+          const d = await (await fetch(url)).json();
+          if (d && d.ip) { setClientIp(d.ip); return; }
+        } catch (e) { /* ננסה את השירות הבא */ }
+      }
+      setClientIp('לא זמין');
+    })();
 
     /**
      * מוסיף רשומה חדשה ללוג הפעילות ומעדכן את התצוגה (חותמת זמן, מכשיר, פעולה)
