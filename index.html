@@ -465,7 +465,16 @@
         timeText: '15:30',
         start: new Date(2026, 11, 23, 15, 30, 0),
         title: 'נשנוש קליל והרמת כוסית',
-        location: 'כיכר דיזנגוף והסביבה',
+        location: 'בחרו מקום מהרשימה, ליד הספא או בדרך חזרה לרידינג',
+        options: [
+          { name: 'Gusto', cuisine: 'איטלקית', address: 'פרישמן 90', note: 'פסטה טרייה בעבודת יד, ביתי ושקט. מומלץ: רביולי ריקוטה וסלט מוצרלה', hours: 'פתוח 12:00–23:00', image: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=300&q=70', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Gusto+Frishman+90+Tel+Aviv&query_place_id=ChIJ9-f71oVLHRUR65-qoTt6ClA', emoji: '🍝' },
+          { name: 'Thai 148', cuisine: 'תאילנדית', address: 'דיזנגוף 148', note: 'פאד תאי מצוין, בר בקומה השנייה להרמת כוסית. בדרך צפונה לרידינג', hours: 'פתוח 12:00–23:30', image: 'https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=300&q=70', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Thai+148+Dizengoff+Tel+Aviv&query_place_id=ChIJ2cYboNxLHRURMF2mN0MyVds', emoji: '🍜' },
+          { name: 'Nam (קינג ג׳ורג׳)', cuisine: 'תאילנדית קלילה', address: 'קינג ג׳ורג׳ 84', note: 'הגרסה המהירה של נאם: מזמינים בעמדה ויושבים בשולחנות משותפים', hours: 'פתוח עד 16:15, נפתח שוב ב-17:30', image: 'https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?auto=format&fit=crop&w=300&q=70', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Nam+King+George+84+Tel+Aviv&query_place_id=ChIJMUlwH9lLHRURKGXMwD-f3Bs', emoji: '🥢' },
+          { name: 'Nam (דיזנגוף 275)', cuisine: 'תאילנדית', address: 'דיזנגוף 275', note: 'המסעדה המלאה של נאם, ממש בדרך לנמל ולרידינג', hours: 'פתוח עד 17:00, נפתח שוב ב-18:00', image: 'https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=300&q=70', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Nam+Dizengoff+275+Tel+Aviv&query_place_id=ChIJLyvwqPVLHRUR_M8_-Jipom8', emoji: '🌶️' },
+          { name: 'Sachi Ramen & Sushi', cuisine: 'ראמן אסייתי', address: 'דיזנגוף 98', note: 'ראמן עוף או צמחוני ושיפודים, הכי קרוב לסגנון זוזוברה. צמוד לספא', hours: 'פתוח 12:00–23:00', image: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=300&q=70', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sachi+Ramen+Dizengoff+98+Tel+Aviv&query_place_id=ChIJkVHE0iNLHRURxnv_SjkwrZ8', emoji: '🍥' },
+          { name: 'La Shuk', cuisine: 'ים-תיכונית', address: 'דיזנגוף 92', note: 'מנות קטנות לשיתוף וקוקטיילים טובים להרמת כוסית. צמוד לספא', hours: 'פתוח 12:00–23:30', image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=300&q=70', mapUrl: 'https://www.google.com/maps/search/?api=1&query=La+Shuk+Dizengoff+92+Tel+Aviv&query_place_id=ChIJt-3lqYBLHRURN_cghNWVlz0', emoji: '🥂' },
+        ],
+
         icon: '☕',
         image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=Dizengoff+Square+Tel+Aviv',
@@ -776,6 +785,27 @@
         </ol>`;
     }
 
+    // ===== אפשרויות לנשנוש =====
+    function renderOptions(options) {
+      return `
+        <div class="mt-2 space-y-2">
+          ${options.map((o) => `
+            <div class="flex gap-2.5 items-start rounded-xl border border-gold/30 bg-sand/40 p-2">
+              <div class="w-16 h-16 shrink-0 rounded-lg bg-sand flex items-center justify-center text-2xl overflow-hidden border border-gold/30">
+                <img src="${o.image}" alt="${o.name}" loading="lazy" class="w-full h-full object-cover"
+                  onerror="var p=this.parentNode; p.textContent='${o.emoji}';" />
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="text-sm font-bold text-navy leading-snug">${o.name} <span class="text-[11px] font-semibold text-gold">· ${o.cuisine}</span></div>
+                <div class="text-xs text-navy/70">${o.address} · ${o.hours}</div>
+                <div class="text-xs text-navy/80 mt-0.5">${o.note}</div>
+                <a href="${o.mapUrl}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 mt-1 text-[11px] font-bold text-navy bg-white hover:bg-gold/25 border border-gold/40 px-2 py-0.5 rounded-lg transition">📍 Google Maps</a>
+              </div>
+            </div>`).join('')}
+        </div>`;
+    }
+
     // ===== דירוג ומשוב לכל שלב =====
     const FEEDBACK_KEY = 'orly52_feedback';
     let feedbackStore = {};
@@ -871,6 +901,7 @@
                 </div>
               </div>
               ${stage.route ? renderRoute(stage.route) : ''}
+              ${stage.options ? renderOptions(stage.options) : ''}
             </div>
             ${isRevealed ? renderFeedback(stage) : ''}
           </div>
