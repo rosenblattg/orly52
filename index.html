@@ -71,6 +71,9 @@
         inset 0 0 0 1px rgba(184, 139, 58, 0.35);
     }
 
+    details.fold > summary { list-style: none; cursor: pointer; }
+    details.fold > summary::-webkit-details-marker { display: none; }
+    details.fold[open] > summary .chev { transform: rotate(180deg); }
     .star-btn { font-size: 26px; line-height: 1; color: #D8C9A8; background: none; border: 0; cursor: pointer; padding: 2px; min-width: 34px; min-height: 34px; }
     .star-btn.on { color: #B88B3A; }
     @keyframes popIn {
@@ -194,13 +197,67 @@
       </div>
     </header>
 
-    <!-- מקטע על אורלי: תאריכי לידה, מזל ומפה אסטרולוגית -->
-    <section class="px-4 sm:px-6 py-5 sm:py-6 border-b border-gold/25 space-y-4">
-      <div class="text-center">
+    <!-- מקטע על אורלי: תאריכי לידה, מזל, פרשה, מפה אסטרולוגית ו-fun facts (מקובץ) -->
+    <section class="px-4 sm:px-6 py-5 sm:py-6 border-b border-gold/25 space-y-2.5">
+      <div class="text-center mb-1">
         <h2 class="font-serifHeb text-xl sm:text-2xl font-bold text-navy">על אורלי</h2>
-        <p class="text-xs sm:text-sm text-navy/70">כל מה שהכוכבים (והלוח) יודעים עליה</p>
+        <p class="text-xs sm:text-sm text-navy/70">לחצו על כל נושא כדי לפתוח</p>
       </div>
+      <details class="fold group bg-sand/40 rounded-2xl border border-gold/35">
+        <summary class="flex items-center gap-3 px-4 py-3 min-h-[48px] select-none">
+          <span class="text-xl leading-none shrink-0">🎉</span>
+          <span class="min-w-0 flex-1"><span class="block font-serifHeb text-base font-bold text-navy leading-tight">Fun facts על אורלי</span><span class="block text-[11px] text-navy/60">9 דברים שכל מי שמכיר אותה יודע</span></span>
+          <span class="chev text-gold text-sm transition-transform">▼</span>
+        </summary>
+        <div class="px-3 pb-3 space-y-2">
+        <ul class="space-y-1.5">
+          <li class="flex gap-2.5 items-start bg-white/80 rounded-xl border border-gold/30 p-2.5">
+            <span class="text-xl leading-none shrink-0 w-7 text-center">😏</span>
+            <span class="min-w-0"><span class="block text-sm font-bold text-navy">הומור שנון</span><span class="block text-xs text-navy/75 leading-relaxed">העקיצה תמיד מוכנה, מהירה מכל אחד בחדר. מי שמנסה להתחכם איתה, שיבוא מוכן.</span></span>
+          </li>
+          <li class="flex gap-2.5 items-start bg-white/80 rounded-xl border border-gold/30 p-2.5">
+            <span class="text-xl leading-none shrink-0 w-7 text-center">🐈</span>
+            <span class="min-w-0"><span class="block text-sm font-bold text-navy">האמא של חתולי פתח תקווה</span><span class="block text-xs text-navy/75 leading-relaxed">מאכילה חתולים ברחבי העיר. יש חתולים בפתח תקווה שיודעים בדיוק באיזו שעה היא מגיעה.</span></span>
+          </li>
+          <li class="flex gap-2.5 items-start bg-white/80 rounded-xl border border-gold/30 p-2.5">
+            <span class="text-xl leading-none shrink-0 w-7 text-center">🐕</span>
+            <span class="min-w-0"><span class="block text-sm font-bold text-navy">החבר הכי טוב: בורדר קולי</span><span class="block text-xs text-navy/75 leading-relaxed">שחור־לבן, חכם, ותמיד בפריים. ככה רואים בתמונה בראש הדף.</span></span>
+          </li>
+          <li class="flex gap-2.5 items-start bg-white/80 rounded-xl border border-gold/30 p-2.5">
+            <span class="text-xl leading-none shrink-0 w-7 text-center">🏖️</span>
+            <span class="min-w-0"><span class="block text-sm font-bold text-navy">הים הוא הבית השני</span><span class="block text-xs text-navy/75 leading-relaxed">משקפי שמש, כרית בדפוס עלים, דקל מעל הראש, והגלים ברקע.</span></span>
+          </li>
+          <li class="flex gap-2.5 items-start bg-white/80 rounded-xl border border-gold/30 p-2.5">
+            <span class="text-xl leading-none shrink-0 w-7 text-center">🧋</span>
+            <span class="min-w-0"><span class="block text-sm font-bold text-navy">קפה קר עם קש</span><span class="block text-xs text-navy/75 leading-relaxed">האביזר הקבוע שלה, עם אגודל למעלה.</span></span>
+          </li>
+          <li class="flex gap-2.5 items-start bg-white/80 rounded-xl border border-gold/30 p-2.5">
+            <span class="text-xl leading-none shrink-0 w-7 text-center">🍜</span>
+            <span class="min-w-0"><span class="block text-sm font-bold text-navy">זוזוברה ושגב</span><span class="block text-xs text-navy/75 leading-relaxed">מתה על אוכל אסייתי ועל המטבח של שגב. דגים ופירות ים? לא תודה.</span></span>
+          </li>
+          <li class="flex gap-2.5 items-start bg-white/80 rounded-xl border border-gold/30 p-2.5">
+            <span class="text-xl leading-none shrink-0 w-7 text-center">🃏</span>
+            <span class="min-w-0"><span class="block text-sm font-bold text-navy">52 זה מספר מושלם</span><span class="block text-xs text-navy/75 leading-relaxed">52 שבועות בשנה ו־52 קלפים בחפיסה. אורלי היא כל החפיסה.</span></span>
+          </li>
+          <li class="flex gap-2.5 items-start bg-white/80 rounded-xl border border-gold/30 p-2.5">
+            <span class="text-xl leading-none shrink-0 w-7 text-center">📅</span>
+            <span class="min-w-0"><span class="block text-sm font-bold text-navy">נולדה ביום שני</span><span class="block text-xs text-navy/75 leading-relaxed">ביום ההולדת העברי השנה (ט׳ בטבת) יוצאת שבת, כך שיש לה שתי חגיגות.</span></span>
+          </li>
+          <li class="flex gap-2.5 items-start bg-white/80 rounded-xl border border-gold/30 p-2.5">
+            <span class="text-xl leading-none shrink-0 w-7 text-center">♑</span>
+            <span class="min-w-0"><span class="block text-sm font-bold text-navy">גדי עם נשמה של קשת</span><span class="block text-xs text-navy/75 leading-relaxed">נולדה יום אחרי שהשמש נכנסה לגדי: יציבה כמו סלע, אבל עם ניצוץ של הרפתקה.</span></span>
+          </li>
+        </ul>
+        </div>
+      </details>
 
+      <details class="fold group bg-sand/40 rounded-2xl border border-gold/35">
+        <summary class="flex items-center gap-3 px-4 py-3 min-h-[48px] select-none">
+          <span class="text-xl leading-none shrink-0">📅</span>
+          <span class="min-w-0 flex-1"><span class="block font-serifHeb text-base font-bold text-navy leading-tight">תאריכי לידה</span><span class="block text-[11px] text-navy/60">23.12.1974 · ט׳ בטבת תשל״ה</span></span>
+          <span class="chev text-gold text-sm transition-transform">▼</span>
+        </summary>
+        <div class="px-3 pb-3 space-y-2">
       <div class="grid grid-cols-2 gap-2 text-center">
         <div class="bg-white/80 rounded-xl border border-gold/30 p-3">
           <div class="text-[11px] text-navy/60 font-semibold">נולדה (לועזי)</div>
@@ -218,7 +275,16 @@
           <div class="text-[11px] text-cream/80">ימים של אהבה, צחוק וקפה קר 🧋</div>
         </div>
       </div>
+        </div>
+      </details>
 
+      <details class="fold group bg-sand/40 rounded-2xl border border-gold/35">
+        <summary class="flex items-center gap-3 px-4 py-3 min-h-[48px] select-none">
+          <span class="text-xl leading-none shrink-0">♑</span>
+          <span class="min-w-0 flex-1"><span class="block font-serifHeb text-base font-bold text-navy leading-tight">המזל: גדי</span><span class="block text-[11px] text-navy/60">יסוד אדמה · התכונות הבולטות</span></span>
+          <span class="chev text-gold text-sm transition-transform">▼</span>
+        </summary>
+        <div class="px-3 pb-3 space-y-2">
       <div class="bg-white/80 rounded-2xl border border-gold/35 p-4 space-y-2.5">
         <div class="flex items-center gap-3">
           <div class="text-4xl leading-none text-gold">♑</div>
@@ -233,7 +299,16 @@
         </p>
         <div class="flex flex-wrap gap-1.5"><span class="text-xs font-semibold bg-sand border border-gold/35 rounded-full px-2.5 py-1">אחראית ויציבה</span><span class="text-xs font-semibold bg-sand border border-gold/35 rounded-full px-2.5 py-1">שאפתנית ועקשנית במובן הטוב</span><span class="text-xs font-semibold bg-sand border border-gold/35 rounded-full px-2.5 py-1">נאמנה למשפחה ולחברים</span><span class="text-xs font-semibold bg-sand border border-gold/35 rounded-full px-2.5 py-1">מעשית, עם ראש מסודר</span><span class="text-xs font-semibold bg-sand border border-gold/35 rounded-full px-2.5 py-1">הומור יבש ומפתיע</span><span class="text-xs font-semibold bg-sand border border-gold/35 rounded-full px-2.5 py-1">סבלנית, מגיעה רחוק לאט ובטוח</span></div>
       </div>
+        </div>
+      </details>
 
+      <details class="fold group bg-sand/40 rounded-2xl border border-gold/35">
+        <summary class="flex items-center gap-3 px-4 py-3 min-h-[48px] select-none">
+          <span class="text-xl leading-none shrink-0">📜</span>
+          <span class="min-w-0 flex-1"><span class="block font-serifHeb text-base font-bold text-navy leading-tight">פרשת ויחי</span><span class="block text-[11px] text-navy/60">הפרשה של שבוע הלידה, וגם של השבוע הזה</span></span>
+          <span class="chev text-gold text-sm transition-transform">▼</span>
+        </summary>
+        <div class="px-3 pb-3 space-y-2">
       <div class="bg-white/80 rounded-2xl border border-gold/35 p-4 space-y-2">
         <div class="flex items-center gap-3">
           <div class="text-3xl leading-none">📜</div>
@@ -252,12 +327,18 @@
           ועוד פרט קטן: אורלי נולדה בט׳ בטבת, ערב צום עשרה בטבת.
         </p>
       </div>
-
-      <div class="space-y-2">
-        <div class="text-center">
-          <h3 class="font-serifHeb text-lg font-bold text-navy">המפה האסטרולוגית לשנה הקרובה</h3>
-          <p class="text-[11px] text-navy/60">23.12.2026 – 23.12.2027 · לפי מזל השמש, בשביל הכיף</p>
         </div>
+      </details>
+
+      <details class="fold group bg-sand/40 rounded-2xl border border-gold/35">
+        <summary class="flex items-center gap-3 px-4 py-3 min-h-[48px] select-none">
+          <span class="text-xl leading-none shrink-0">🔭</span>
+          <span class="min-w-0 flex-1"><span class="block font-serifHeb text-base font-bold text-navy leading-tight">המפה האסטרולוגית לשנה הקרובה</span><span class="block text-[11px] text-navy/60">מה צופים לה הכוכבים ב-2027</span></span>
+          <span class="chev text-gold text-sm transition-transform">▼</span>
+        </summary>
+        <div class="px-3 pb-3 space-y-2">
+      <div class="space-y-2">
+        <p class="text-[11px] text-navy/60 text-center">23.12.2026 – 23.12.2027 · לפי מזל השמש, בשביל הכיף</p>
           <div class="flex gap-3 items-start bg-white/80 rounded-xl border border-gold/30 p-3">
             <div class="text-2xl leading-none shrink-0 w-8 text-center">♃</div>
             <div class="min-w-0">
@@ -307,6 +388,10 @@
             </div>
           </div>
       </div>
+
+        </div>
+      </details>
+
     </section>
 
     <!-- שעון עצר חי ליום רביעי 23.12.2026 בשעה 08:00 -->
@@ -890,7 +975,11 @@
     // ===== מסלול רגלי =====
     function renderRoute(route) {
       return `
-        <ol class="mt-2 space-y-1.5 border-r-2 border-gold/40 pr-3">
+        <details class="fold mt-2 rounded-xl border border-gold/35 bg-sand/40">
+        <summary class="flex items-center justify-between gap-2 px-3 py-2 min-h-[40px] text-xs font-bold text-navy">
+          <span>🗺️ המסלול המלא · ${route.length} עצירות</span><span class="chev text-gold transition-transform">▼</span>
+        </summary>
+        <ol class="px-3 pb-3 space-y-1.5 border-r-2 border-gold/40 mr-3 pr-3">
           ${route.map((r) => `
             <li class="text-xs leading-snug ${r.must ? 'bg-goldLight/40 border border-gold/50 rounded-lg p-2' : ''}">
               <span class="font-extrabold tabular-nums">${r.time}</span>
@@ -898,13 +987,18 @@
               ${r.must ? '<span class="mr-1 text-[10px] font-extrabold bg-navy text-goldLight px-1.5 py-0.5 rounded-full">עצירת חובה</span>' : ''}
               <div class="text-navy/70">${r.note}</div>
             </li>`).join('')}
-        </ol>`;
+        </ol>
+        </details>`;
     }
 
     // ===== אפשרויות לנשנוש =====
     function renderOptions(options) {
       return `
-        <div class="mt-2 space-y-2">
+        <details class="fold mt-2 rounded-xl border border-gold/35 bg-sand/40">
+        <summary class="flex items-center justify-between gap-2 px-3 py-2 min-h-[40px] text-xs font-bold text-navy">
+          <span>🍽️ ${options.length} אפשרויות לנשנוש</span><span class="chev text-gold transition-transform">▼</span>
+        </summary>
+        <div class="px-2 pb-2 space-y-2">
           ${options.map((o) => `
             <div class="flex gap-2.5 items-start rounded-xl border border-gold/30 bg-sand/40 p-2">
               <div class="w-16 h-16 shrink-0 rounded-lg bg-sand flex items-center justify-center text-2xl overflow-hidden border border-gold/30">
@@ -919,7 +1013,8 @@
                   class="inline-flex items-center gap-1 mt-1 text-[11px] font-bold text-navy bg-white hover:bg-gold/25 border border-gold/40 px-2 py-0.5 rounded-lg transition">📍 Google Maps</a>
               </div>
             </div>`).join('')}
-        </div>`;
+        </div>
+        </details>`;
     }
 
     // ===== דירוג ומשוב לכל שלב =====
