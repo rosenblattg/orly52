@@ -168,10 +168,6 @@
         </svg>
       </div>
 
-      <!-- תגית קטנה בפינה -->
-      <span class="absolute top-3 right-3 bg-navy/80 text-goldLight text-xs font-semibold px-3 py-1 rounded-full backdrop-blur-sm border border-gold/40">
-        🌴 מהדורת טיזר מיוחדת
-      </span>
       <div class="absolute bottom-0 inset-x-0 h-10 bg-gradient-to-t from-cream to-transparent pointer-events-none"></div>
     </section>
 
@@ -194,6 +190,9 @@
       <div class="mt-3 inline-flex items-center justify-center gap-2 bg-navy/5 border border-gold/45 text-navy font-bold text-xs sm:text-base px-3.5 py-2.5 rounded-2xl shadow-xs w-full sm:w-auto">
         <span class="shrink-0">📍</span>
         <span class="leading-snug">נקודת התחלה: <strong>08:30 | חניון רידינג</strong> (ואז תחב״צ לתל אביב)</span>
+      </div>
+      <div id="weatherBox" class="mt-3 flex items-center gap-3 bg-white/80 border border-gold/35 rounded-2xl px-3.5 py-2.5 text-right">
+        <span class="text-xs text-navy/60">טוען תחזית מזג אוויר...</span>
       </div>
     </header>
 
@@ -279,7 +278,7 @@
         <div class="bg-white/80 rounded-xl border border-gold/30 p-3">
           <div class="text-[11px] text-navy/60 font-semibold">נולדה (עברי)</div>
           <div class="text-base font-extrabold text-navy">ט׳ בטבת תשל״ה</div>
-          <div class="text-[11px] text-navy/60">יום הולדת עברי השנה: שבת 19.12.2026</div>
+          <div class="text-[11px] text-navy/60">יום ההולדת העברי חל בשבת האחרונה, 19.12</div>
         </div>
         <div class="col-span-2 bg-navy text-cream rounded-xl p-3">
           <div class="text-[11px] text-goldLight font-semibold">אורלי על הפלנטה כבר</div>
@@ -409,7 +408,7 @@
     <!-- שעון עצר חי ליום רביעי 23.12.2026 בשעה 08:00 -->
     <section class="px-4 sm:px-7 py-5 sm:py-6 bg-navy text-cream text-center">
       <p class="text-xs sm:text-sm tracking-wide text-goldLight font-semibold mb-3">
-        הספירה לאחור ליום רביעי בשעה 08:00
+        הספירה לאחור למפגש: יום רביעי 08:30, חניון רידינג
       </p>
       <div id="countdownGrid" class="grid grid-cols-4 gap-1.5 sm:gap-3 max-w-md mx-auto">
         <div class="bg-white/10 rounded-xl sm:rounded-2xl py-2.5 sm:py-3 px-1.5 sm:px-2 border border-gold/30">
@@ -438,6 +437,15 @@
         <p class="text-xs sm:text-sm text-navy/70">כל שלב נחשף רק החל מחצי שעה לפני שהוא מתחיל</p>
       </div>
       <div id="stagesContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- קיר ברכות מהמשפחה: כל ברכה נפתחת בשעה שלה (מוצג רק כשיש ברכות) -->
+    <section id="blessingsSection" class="hidden px-4 sm:px-6 pb-6 space-y-3">
+      <div class="text-center">
+        <h2 class="font-serifHeb text-xl sm:text-2xl font-bold text-navy">ברכות מהמשפחה 💌</h2>
+        <p class="text-xs sm:text-sm text-navy/70">כל ברכה נפתחת בשעה שלה במהלך היום</p>
+      </div>
+      <div id="blessingsContainer" class="space-y-2.5"></div>
     </section>
 
     <!-- פוטר עם אזור מנהל מוגן בקוד (7914) לסימולציית זמן ולוג פעילות -->
@@ -483,7 +491,7 @@
         <!-- לוג פעילות (מוצג כאן תחת אזור המנהל המוגן בקוד) -->
         <div class="bg-white/80 rounded-xl border border-gold/25 p-3 space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <span class="font-bold text-navy text-xs">לוג פעילות</span>
+            <span class="font-bold text-navy text-xs">לוג פעילות (מכשיר זה)</span>
             <div class="flex items-center gap-1.5">
               <button
                 type="button"
@@ -507,6 +515,8 @@
           >
             <p class="text-navy/50 text-center py-2">אין עדיין רשומות בלוג...</p>
           </div>
+          <a href="https://docs.google.com/forms/d/1y4l5934BFDx9gJ7XH2modfTr9chdOTaocgguD4TQfN8/edit#responses" target="_blank" rel="noopener noreferrer"
+            class="flex items-center justify-center gap-1.5 w-full rounded-lg bg-navy text-goldLight font-bold text-[11px] py-2">📊 הלוג המשותף מכל המכשירים (Google Forms)</a>
           <p id="copyLogFeedback" class="hidden text-[11px] text-emerald-700 font-semibold text-left">הלוג הועתק!</p>
         </div>
       </div>
@@ -619,7 +629,7 @@
      * הגדרות יום ההולדת ושלבי הלו"ז
      * יעד הספירה לאחור: יום רביעי 23.12.2026 בשעה 08:00 (שעון מקומי)
      */
-    const TARGET_START = new Date(2026, 11, 23, 8, 0, 0);
+    const TARGET_START = new Date(2026, 11, 23, 8, 30, 0);
     const REVEAL_WINDOW_MS = 30 * 60 * 1000; // 30 דקות בחלון החשיפה
     const ALLOWED_NAMES = ['אורלי', 'אופיר', 'רואי', 'אורי', 'מיקה'];
 
@@ -641,9 +651,14 @@
         title: 'שוטטות רומנטית בלב העיר',
         location: 'מסלול רגלי מהנורמן לספא · כ-3 ק״מ · כשעתיים עם עצירות',
         icon: '🌿',
-        image: 'https://images.unsplash.com/photo-1544971587-b842c27f8e14?auto=format&fit=crop&w=600&q=80',
+        image: 'https://images.unsplash.com/photo-1631861078438-94c3e2d4b3cc?auto=format&fit=crop&w=600&q=80',
         mapUrl: 'https://www.google.com/maps/dir/?api=1&origin=The+Norman+Hotel+23+Nachmani+St+Tel+Aviv&destination=Spa+3030+6+Reines+St+Tel+Aviv&waypoints=Bialik+Square+Tel+Aviv%7CRothschild+Blvd+46+Tel+Aviv%7CHabima+Square+Tel+Aviv%7CDizengoff+Square+Tel+Aviv&travelmode=walking',
         mapLabel: 'מסלול הליכה ב-Google Maps',
+        rainPlan: {
+          title: 'תוכנית גשם ☔',
+          text: 'אם יורד גשם: מונית קצרה מהנורמן לדיזנגוף סנטר (כ-10 דקות), שוטטות וקפה בפנים, ובערך ב-13:00 הליכה של כ-10 דקות לספא 3030.',
+          mapUrl: 'https://www.google.com/maps/dir/?api=1&origin=The+Norman+Hotel+23+Nachmani+St+Tel+Aviv&destination=Dizengoff+Center+Tel+Aviv&travelmode=driving',
+        },
         route: [
           { time: '11:00', name: 'יציאה מהנורמן', note: 'רח׳ נחמני 23, יוצאים רגלית לכיוון אלנבי' },
           { time: '11:15', name: 'כיכר ביאליק', note: 'עצירת חובה! בית העירייה הישן, מזרקת הפסיפס ובתי הבאוהאוס. תמונה זוגית ליד המזרקה', must: true },
@@ -692,6 +707,14 @@
         image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=Dizengoff+Square+Tel+Aviv',
       },
+    ];
+
+    // ===== ברכות מהמשפחה: מלאו את text וזה יופיע בדף =====
+    const BLESSINGS = [
+      { from: 'אופיר', opensAt: new Date(2026, 11, 23, 9, 30, 0), opensText: '09:30', text: '' },
+      { from: 'רואי', opensAt: new Date(2026, 11, 23, 11, 0, 0), opensText: '11:00', text: '' },
+      { from: 'אורי', opensAt: new Date(2026, 11, 23, 13, 15, 0), opensText: '13:15', text: '' },
+      { from: 'מיקה', opensAt: new Date(2026, 11, 23, 15, 30, 0), opensText: '15:30', text: '' },
     ];
 
     // מצב ריצה של שלבים שנחשפו והשלב שנבחר במודאל
@@ -854,6 +877,28 @@
       CLIENT_IP = ip;
       activityLogs.forEach((e) => { if (e.ip === IP_PENDING) e.ip = ip; });
       renderActivityLog();
+      flushRemoteLog();
+    }
+
+    // ===== לוג משותף: כל רשומה נשלחת גם לטופס Google פרטי של המנהל =====
+    const REMOTE_LOG_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeeyRY8hI-VxidyO-DvkRLrYJRDjcnjWSPoe6KVAD02WkCSQw/formResponse';
+    const REMOTE_LOG_FIELD = 'entry.1375689922';
+    const remoteQueue = [];
+    function sendRemote(entry) {
+      const plain = (t) => String(t || '').replace(/<[^>]*>/g, '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+      const line = `[${entry.time}] [${entry.device}] [IP: ${entry.ip}] ${entry.action}${entry.details ? ' - ' + plain(entry.details) : ''}${entry.test ? ' (בדיקה)' : ''}`;
+      try {
+        const body = new URLSearchParams();
+        body.append(REMOTE_LOG_FIELD, line);
+        fetch(REMOTE_LOG_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
+      } catch (e) {}
+    }
+    function flushRemoteLog() {
+      while (remoteQueue.length) {
+        const e = remoteQueue.shift();
+        if (e.ip === IP_PENDING) e.ip = CLIENT_IP;
+        sendRemote(e);
+      }
     }
     fetch('https://api.ipify.org?format=json')
       .then((r) => r.json())
@@ -881,6 +926,9 @@
         details,
         status,
       });
+      const entry = activityLogs[0];
+      entry.test = !!((typeof simEnabled !== 'undefined' && simEnabled && simEnabled.checked) || (typeof allowBypassReveal !== 'undefined' && allowBypassReveal && allowBypassReveal.checked));
+      if (CLIENT_IP === IP_PENDING) remoteQueue.push(entry); else sendRemote(entry);
       renderActivityLog();
     }
 
@@ -1001,6 +1049,49 @@
             </li>`).join('')}
         </ol>
         </details>`;
+    }
+
+    // ===== מזג אוויר ותוכנית גשם =====
+    let rainExpected = false;
+    function renderRainPlan(rp) {
+      return `
+        <div class="rain-plan mt-2 rounded-xl border ${rainExpected ? 'border-sky-400 bg-sky-50' : 'border-gold/30 bg-white/70'} p-2.5 text-xs">
+          <div class="font-bold text-navy">${rp.title}${rainExpected ? ' <span class="text-[10px] bg-sky-600 text-white px-1.5 py-0.5 rounded-full mr-1">צפוי גשם, מומלץ</span>' : ''}</div>
+          <div class="text-navy/75 mt-0.5 leading-relaxed">${rp.text}</div>
+          <a href="${rp.mapUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mt-1 text-[11px] font-bold text-navy bg-white border border-gold/40 px-2 py-0.5 rounded-lg">📍 לדיזנגוף סנטר</a>
+        </div>`;
+    }
+
+    const WMO = { 0: ['☀️','שמשי'], 1: ['🌤️','בהיר ברובו'], 2: ['⛅','מעונן חלקית'], 3: ['☁️','מעונן'], 45: ['🌫️','ערפל'], 48: ['🌫️','ערפל'],
+      51: ['🌦️','טפטוף'], 53: ['🌦️','טפטוף'], 55: ['🌦️','טפטוף'], 61: ['🌧️','גשם קל'], 63: ['🌧️','גשם'], 65: ['🌧️','גשם חזק'],
+      80: ['🌦️','ממטרים'], 81: ['🌧️','ממטרים'], 82: ['⛈️','ממטרים חזקים'], 95: ['⛈️','סופת רעמים'], 96: ['⛈️','סופת רעמים'], 99: ['⛈️','סופת רעמים'] };
+    async function loadWeather() {
+      const box = document.getElementById('weatherBox');
+      if (!box) return;
+      try {
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=32.08&longitude=34.78&timezone=Asia%2FJerusalem'
+          + '&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max'
+          + '&hourly=precipitation_probability&start_date=2026-12-23&end_date=2026-12-23';
+        const d = await (await fetch(url)).json();
+        if (!d.daily || !d.daily.time || !d.daily.time.length) throw new Error('no data');
+        const code = d.daily.weathercode[0];
+        const [ic, label] = WMO[code] || ['🌡️', 'משתנה'];
+        const tmax = Math.round(d.daily.temperature_2m_max[0]);
+        const tmin = Math.round(d.daily.temperature_2m_min[0]);
+        const rain = d.daily.precipitation_probability_max[0] ?? 0;
+        const hours = (d.hourly && d.hourly.precipitation_probability) || [];
+        const strollRain = Math.max(0, ...hours.slice(11, 13).filter((x) => x != null));
+        rainExpected = strollRain >= 50 || rain >= 70;
+        box.innerHTML = `
+          <span class="text-3xl leading-none">${ic}</span>
+          <span class="min-w-0 flex-1 text-right">
+            <span class="block text-sm font-bold text-navy">תל אביב ביום רביעי: ${label}</span>
+            <span class="block text-xs text-navy/70">${tmin}°–${tmax}° · סיכוי לגשם ${rain}%${rainExpected ? ' · ☔ קחו מטרייה, יש תוכנית גשם לשוטטות' : ''}</span>
+          </span>`;
+        renderStages();
+      } catch (e) {
+        box.innerHTML = '<span class="text-xs text-navy/60">תחזית מזג האוויר תופיע כאן כשתהיה זמינה</span>';
+      }
     }
 
     // ===== אפשרויות לנשנוש =====
@@ -1124,6 +1215,7 @@
                 </div>
               </div>
               ${stage.route ? renderRoute(stage.route) : ''}
+              ${stage.rainPlan ? renderRainPlan(stage.rainPlan) : ''}
               ${stage.options ? renderOptions(stage.options) : ''}
             </div>
             ${isRevealed ? renderFeedback(stage) : ''}
@@ -1164,10 +1256,33 @@
         btn.addEventListener('click', () => saveFeedback(btn.getAttribute('data-stage')));
       });
 
+      renderBlessings();
+
       // עדכון תווית מצב זמן
       effectiveTimeLabel.textContent = simEnabled.checked
         ? `מצב סימולציה פעיל: ${now.toLocaleString('he-IL')}`
         : `זמן אמת: ${now.toLocaleString('he-IL')}`;
+    }
+
+    function renderBlessings() {
+      const list = BLESSINGS.filter((b) => b.text && b.text.trim());
+      const section = document.getElementById('blessingsSection');
+      if (!section) return;
+      if (!list.length) { section.classList.add('hidden'); return; }
+      section.classList.remove('hidden');
+      const now = getEffectiveNow();
+      const bypass = allowBypassReveal && allowBypassReveal.checked;
+      document.getElementById('blessingsContainer').innerHTML = list.map((b) => {
+        const open = bypass || now >= b.opensAt;
+        return `
+          <div class="rounded-2xl bg-white/90 border border-gold/35 p-4 shadow-xs">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-bold text-navy">💌 מ${escapeHtml(b.from)}</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${open ? 'bg-emerald-50 text-emerald-700' : 'bg-sand text-navy/70'}">${open ? 'נפתחה' : 'נפתחת ב-' + b.opensText}</span>
+            </div>
+            <p class="text-sm text-navy/85 leading-relaxed whitespace-pre-line ${open ? '' : 'stage-blur'}">${open ? escapeHtml(b.text) : 'הברכה הזאת עוד מחכה לשעה שלה, וגם אם תנסי לא תצליחי לקרוא אותה מכאן.'}</p>
+          </div>`;
+      }).join('');
     }
 
     /**
@@ -1326,8 +1441,10 @@
     addActivityLog('פתיחת ההזמנה', 'הדף נטען במכשיר זה', 'info');
     renderStages();
     updateCountdown();
+    loadWeather();
     setInterval(() => {
       updateCountdown();
+      if (new Date().getSeconds() === 0) renderBlessings();
       if (!simEnabled.checked) {
         effectiveTimeLabel.textContent = `זמן אמת: ${new Date().toLocaleString('he-IL')}`;
       }
