@@ -443,12 +443,20 @@
       <div id="stagesContainer" class="space-y-3"></div>
     </section>
 
-    <!-- קיר ברכות מהמשפחה: כל ברכה נפתחת בשעה שלה (מוצג רק כשיש ברכות) -->
-    <section id="blessingsSection" class="hidden px-4 sm:px-6 pb-6 space-y-3">
+    <!-- קיר ברכות פתוח: כל אחד יכול לכתוב ברכה, וכולם רואים אותה -->
+    <section id="blessingsSection" class="px-4 sm:px-6 pb-6 space-y-3">
       <div class="text-center">
-        <h2 class="font-serifHeb text-xl sm:text-2xl font-bold text-navy">ברכות מהמשפחה 💌</h2>
-        <p class="text-xs sm:text-sm text-navy/70">כל ברכה נפתחת בשעה שלה במהלך היום</p>
+        <h2 class="font-serifHeb text-xl sm:text-2xl font-bold text-navy">קיר הברכות 💌</h2>
+        <p class="text-xs sm:text-sm text-navy/70">כתבו לאורלי ברכה, וכל מי שנכנס לדף יראה אותה</p>
       </div>
+      <form id="blessingForm" class="rounded-2xl bg-white/90 border border-gold/35 p-3.5 space-y-2 shadow-xs">
+        <input id="blessingFrom" maxlength="40" placeholder="השם שלך" class="w-full rounded-xl border border-gold/40 bg-white px-3 py-2 text-base text-navy focus:outline-none focus:ring-2 focus:ring-gold" />
+        <textarea id="blessingText" rows="3" maxlength="600" placeholder="הברכה שלך לאורלי..." class="w-full rounded-xl border border-gold/40 bg-white px-3 py-2 text-base text-navy focus:outline-none focus:ring-2 focus:ring-gold"></textarea>
+        <div class="flex items-center justify-between gap-2">
+          <button type="submit" class="rounded-xl bg-navy text-goldLight font-bold text-sm px-4 py-2.5 min-h-[44px]">שליחת ברכה 💌</button>
+          <span id="blessingStatus" class="text-[11px] text-navy/60"></span>
+        </div>
+      </form>
       <div id="blessingsContainer" class="space-y-2.5"></div>
     </section>
 
@@ -527,7 +535,7 @@
     </footer>
   </main>
 
-  <!-- מודאל בחירת שם (רשימה סגורה) בעת לחיצה על חשיפה -->
+  <!-- מודאל שם בכניסה לדף (רשימה סגורה, ברירת מחדל: אורלי) -->
   <div
     id="nameModal"
     class="fixed inset-0 z-50 hidden items-center justify-center bg-navy/65 backdrop-blur-xs p-4"
@@ -535,48 +543,44 @@
     aria-modal="true"
   >
     <div class="w-full max-w-sm rounded-3xl bg-cream border border-gold/50 p-5 sm:p-6 shadow-2xl animate-pop">
-      <div class="flex items-center justify-between mb-2">
-        <h3 class="font-serifHeb text-xl font-bold text-navy">מה שמך?</h3>
-        <button
-          type="button"
-          id="closeModalBtn"
-          class="w-8 h-8 rounded-full bg-sand hover:bg-gold/25 text-navy font-bold flex items-center justify-center cursor-pointer"
-          aria-label="סגור"
-        >
-          ✕
-        </button>
-      </div>
-      <p id="modalSubtitle" class="text-xs sm:text-sm text-navy/75 mb-3"></p>
-
+      <h3 class="font-serifHeb text-xl font-bold text-navy mb-1">ברוכים הבאים! מה שמך?</h3>
+      <p class="text-xs sm:text-sm text-navy/75 mb-3">בחרו את השם שלכם מהרשימה</p>
       <select
         id="nameSelect"
-        class="w-full rounded-xl border border-gold/60 bg-white px-3.5 py-2.5 text-sm font-bold text-navy focus:outline-none focus:ring-2 focus:ring-gold mb-3"
+        class="w-full rounded-xl border border-gold/60 bg-white px-3.5 py-2.5 text-base font-bold text-navy focus:outline-none focus:ring-2 focus:ring-gold mb-3"
       >
-        <option value="אורלי">אורלי</option>
+        <option value="אורלי" selected>אורלי</option>
         <option value="אופיר">אופיר</option>
         <option value="רואי">רואי</option>
         <option value="אורי">אורי</option>
         <option value="מיקה">מיקה</option>
       </select>
+      <button
+        type="button"
+        id="confirmNameBtn"
+        class="w-full rounded-xl bg-navy text-goldLight font-bold py-3 hover:bg-navy/90 transition text-sm cursor-pointer"
+      >
+        כניסה
+      </button>
+    </div>
+  </div>
 
-      <div id="modalFeedback" class="hidden"></div>
-
-      <div class="flex gap-2">
-        <button
-          type="button"
-          id="confirmNameBtn"
-          class="flex-1 rounded-xl bg-navy text-goldLight font-bold py-2.5 hover:bg-navy/90 transition text-sm cursor-pointer"
-        >
-          אישור וחשיפה
-        </button>
-        <button
-          type="button"
-          id="cancelModalBtn"
-          class="rounded-xl bg-sand text-navy font-semibold py-2.5 px-4 hover:bg-sand/80 transition text-sm cursor-pointer"
-        >
-          ביטול
-        </button>
-      </div>
+  <!-- מודאל תוצאת חשיפה -->
+  <div
+    id="revealModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-navy/65 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="w-full max-w-sm rounded-3xl bg-cream border border-gold/50 p-5 sm:p-6 shadow-2xl animate-pop">
+      <div id="revealMessage" class="rounded-2xl p-3.5 text-sm font-semibold mb-4 leading-relaxed"></div>
+      <button
+        type="button"
+        id="closeRevealBtn"
+        class="w-full rounded-xl bg-navy text-goldLight font-bold py-2.5 hover:bg-navy/90 transition text-sm cursor-pointer"
+      >
+        סגירה
+      </button>
     </div>
   </div>
 
@@ -713,13 +717,14 @@
       },
     ];
 
-    // ===== ברכות מהמשפחה: מלאו את text וזה יופיע בדף =====
-    const BLESSINGS = [
-      { from: 'אופיר', opensAt: new Date(2026, 11, 23, 9, 30, 0), opensText: '09:30', text: '' },
-      { from: 'רואי', opensAt: new Date(2026, 11, 23, 11, 0, 0), opensText: '11:00', text: '' },
-      { from: 'אורי', opensAt: new Date(2026, 11, 23, 13, 15, 0), opensText: '13:15', text: '' },
-      { from: 'מיקה הבורדרית 🐾', opensAt: new Date(2026, 11, 23, 15, 30, 0), opensText: '15:30', text: '' },
-    ];
+    // ===== קיר ברכות פתוח (טופס Google לכתיבה + גיליון מפורסם לקריאה) =====
+    const BLESS_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSc7Vq5xQbVPb_Muac4HJgbNc91l_7kBCeKffvWKjT1DEsl5lg/formResponse';
+    const BLESS_FIELD = 'entry.530990032';
+    const BLESS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTvFLoLO-s1PNR1p_YKns86yUxmHd0vI9V7vuY-hrofxuS-TgvlLbvaD3tuf4bZ3DcZMuiA8RTkPoFd/pub?output=csv';
+    const MY_BLESS_KEY = 'orly52_my_blessings';
+    let remoteBlessings = [];
+    let myBlessings = [];
+    try { myBlessings = JSON.parse(localStorage.getItem(MY_BLESS_KEY) || '[]') || []; } catch (e) { myBlessings = []; }
 
     // מצב ריצה של שלבים שנחשפו והשלב שנבחר במודאל
     const REVEALED_KEY = 'orly52_revealed';
@@ -737,11 +742,12 @@
     const stagesContainer = document.getElementById('stagesContainer');
     const nameModal = document.getElementById('nameModal');
     const nameSelect = document.getElementById('nameSelect');
-    const modalSubtitle = document.getElementById('modalSubtitle');
-    const modalFeedback = document.getElementById('modalFeedback');
     const confirmNameBtn = document.getElementById('confirmNameBtn');
-    const closeModalBtn = document.getElementById('closeModalBtn');
-    const cancelModalBtn = document.getElementById('cancelModalBtn');
+    const revealModal = document.getElementById('revealModal');
+    const revealMessage = document.getElementById('revealMessage');
+    const closeRevealBtn = document.getElementById('closeRevealBtn');
+    // השם שנבחר בכניסה לדף (ברירת מחדל: אורלי)
+    let CURRENT_NAME = 'אורלי';
 
     const toggleSimBtn = document.getElementById('toggleSimBtn');
     const simDrawer = document.getElementById('simDrawer');
@@ -795,7 +801,10 @@
         simChevron.textContent = '▲';
         renderActivityLog();
       } else {
-        addActivityLog('ניסיון כניסת מנהל נכשל', 'קוד שגוי', 'blocked');
+        addActivityLog('ניסיון כניסת מנהל נכשל', `שם: ${CURRENT_NAME} | קוד שגוי`, 'blocked');
+        adminPinError.textContent = CURRENT_NAME === 'אורלי'
+          ? 'אורלי, עד כמה נמוך את יורדת? לנסות להיכנס כמנהל?! 😏'
+          : `${CURRENT_NAME}, עד כמה נמוך אפשר לרדת? לנסות להיכנס כמנהל?! 😏`;
         adminPinError.classList.remove('hidden');
         adminPinInput.value = '';
         adminPinInput.focus();
@@ -990,28 +999,37 @@
     }
 
     /**
-     * פותח את מודאל בחירת השם עבור השלב שנלחץ
+     * מודאל השם בכניסה לדף
      */
-    function openNameModal(stageId) {
-      activeStageId = stageId;
-      const stage = STAGES.find((s) => s.id === stageId);
-      if (stage) {
-        modalSubtitle.textContent = `בחר/י את שמך מהרשימה כדי לבדוק אם ניתן לחשוף את השלב של ${stage.timeText}.`;
-        addActivityLog('לחיצה על כפתור חשיפה', `שלב: ${stage.timeText} (${stage.title})`, 'info');
-      }
-      modalFeedback.classList.add('hidden');
-      modalFeedback.textContent = '';
+    function openNameModal() {
+      nameSelect.value = 'אורלי';
       nameModal.classList.remove('hidden');
       nameModal.classList.add('flex');
     }
 
-    /**
-     * סוגר את מודאל בחירת השם
-     */
     function closeNameModal() {
-      activeStageId = null;
       nameModal.classList.add('hidden');
       nameModal.classList.remove('flex');
+    }
+
+    function confirmName() {
+      const n = nameSelect.value;
+      CURRENT_NAME = ALLOWED_NAMES.includes(n) ? n : 'אורלי';
+      closeNameModal();
+      addActivityLog('כניסה לדף', `שם: ${CURRENT_NAME}`, 'info');
+      const bf = document.getElementById('blessingFrom');
+      if (bf && !bf.value) bf.value = CURRENT_NAME;
+    }
+
+    function showReveal(html, cls) {
+      revealMessage.className = 'rounded-2xl p-3.5 text-sm font-semibold mb-4 leading-relaxed ' + cls;
+      revealMessage.textContent = html;
+      revealModal.classList.remove('hidden');
+      revealModal.classList.add('flex');
+    }
+    function closeReveal() {
+      revealModal.classList.add('hidden');
+      revealModal.classList.remove('flex');
     }
 
     /**
@@ -1246,7 +1264,7 @@
       document.querySelectorAll('.reveal-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const id = btn.getAttribute('data-stage-id');
-          openNameModal(id);
+          revealStage(id);
         });
       });
 
@@ -1266,85 +1284,118 @@
         btn.addEventListener('click', () => saveFeedback(btn.getAttribute('data-stage')));
       });
 
-      renderBlessings();
-
       // עדכון תווית מצב זמן
       effectiveTimeLabel.textContent = simEnabled.checked
         ? `מצב סימולציה פעיל: ${now.toLocaleString('he-IL')}`
         : `זמן אמת: ${now.toLocaleString('he-IL')}`;
     }
 
+    function parseCsv(text) {
+      const rows = []; let row = []; let f = ''; let q = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (q) {
+          if (c === '"' && text[i + 1] === '"') { f += '"'; i++; }
+          else if (c === '"') q = false;
+          else f += c;
+        } else if (c === '"') q = true;
+        else if (c === ',') { row.push(f); f = ''; }
+        else if (c === '\n' || c === '\r') {
+          if (c === '\r' && text[i + 1] === '\n') i++;
+          row.push(f); rows.push(row); row = []; f = '';
+        } else f += c;
+      }
+      if (f || row.length) { row.push(f); rows.push(row); }
+      return rows;
+    }
+
+    function splitBlessing(raw) {
+      const t = String(raw || '').replace(/\r/g, '');
+      const k = t.indexOf('\n');
+      return k > 0 ? { from: t.slice(0, k).trim(), text: t.slice(k + 1).trim() } : { from: '', text: t.trim() };
+    }
+
+    async function loadBlessings() {
+      try {
+        const r = await fetch(BLESS_CSV_URL + '&t=' + Date.now());
+        const rows = parseCsv(await r.text()).slice(1).filter((x) => x[1] && x[1].trim());
+        remoteBlessings = rows.map((x) => ({ ...splitBlessing(x[1]), time: x[0] }));
+        // ברכות ששלחתי ושכבר מופיעות בגיליון יוצאות מרשימת הממתינות
+        const keys = new Set(remoteBlessings.map((b) => b.from + '|' + b.text));
+        myBlessings = myBlessings.filter((b) => !keys.has(b.from + '|' + b.text));
+        try { localStorage.setItem(MY_BLESS_KEY, JSON.stringify(myBlessings)); } catch (e) {}
+        renderBlessings();
+      } catch (e) { /* ננסה שוב בעוד דקה */ }
+    }
+
     function renderBlessings() {
-      const list = BLESSINGS.filter((b) => b.text && b.text.trim());
-      const section = document.getElementById('blessingsSection');
-      if (!section) return;
-      if (!list.length) { section.classList.add('hidden'); return; }
-      section.classList.remove('hidden');
-      const now = getEffectiveNow();
-      const bypass = allowBypassReveal && allowBypassReveal.checked;
-      document.getElementById('blessingsContainer').innerHTML = list.map((b) => {
-        const open = bypass || now >= b.opensAt;
-        return `
-          <div class="rounded-2xl bg-white/90 border border-gold/35 p-4 shadow-xs">
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="font-bold text-navy">💌 מ${escapeHtml(b.from)}</span>
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${open ? 'bg-emerald-50 text-emerald-700' : 'bg-sand text-navy/70'}">${open ? 'נפתחה' : 'נפתחת ב-' + b.opensText}</span>
-            </div>
-            <p class="text-sm text-navy/85 leading-relaxed whitespace-pre-line ${open ? '' : 'stage-blur'}">${open ? escapeHtml(b.text) : 'הברכה הזאת עוד מחכה לשעה שלה, וגם אם תנסי לא תצליחי לקרוא אותה מכאן.'}</p>
-          </div>`;
-      }).join('');
+      const box = document.getElementById('blessingsContainer');
+      if (!box) return;
+      const list = [...myBlessings.map((b) => ({ ...b, pending: true })), ...remoteBlessings.slice().reverse()];
+      if (!list.length) {
+        box.innerHTML = '<p class="text-center text-xs text-navy/55 py-2">עוד אין ברכות. תהיו הראשונים! ✨</p>';
+        return;
+      }
+      box.innerHTML = list.map((b) => `
+        <div class="rounded-2xl bg-white/90 border border-gold/35 p-3.5 shadow-xs">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-bold text-navy text-sm">💌 ${b.from ? 'מ' + escapeHtml(b.from) : 'ברכה'}</span>
+            ${b.pending ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sand text-navy/70">נשלחה ✓ תופיע לכולם תוך כמה דקות</span>' : ''}
+          </div>
+          <p class="text-sm text-navy/85 leading-relaxed whitespace-pre-line">${escapeHtml(b.text)}</p>
+        </div>`).join('');
+    }
+
+    function sendBlessing(e) {
+      e.preventDefault();
+      const fromEl = document.getElementById('blessingFrom');
+      const textEl = document.getElementById('blessingText');
+      const status = document.getElementById('blessingStatus');
+      const from = (fromEl.value || CURRENT_NAME).trim().slice(0, 40);
+      const text = textEl.value.trim().slice(0, 600);
+      if (!text) { status.textContent = 'כתבו קודם ברכה 🙂'; return; }
+      const body = new URLSearchParams();
+      body.append(BLESS_FIELD, from + '\n' + text);
+      fetch(BLESS_FORM_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
+      myBlessings.unshift({ from, text });
+      try { localStorage.setItem(MY_BLESS_KEY, JSON.stringify(myBlessings)); } catch (e2) {}
+      addActivityLog('ברכה נשלחה', `מאת: ${escapeHtml(from)} | "${escapeHtml(text.slice(0, 80))}"`, 'success');
+      textEl.value = '';
+      status.textContent = 'הברכה נשלחה, תודה! 💛';
+      renderBlessings();
     }
 
     /**
-     * מאמת שם מול הרשימה הסגורה ובודק האם הגיע הזמן לחשיפה (30 דק' לפני תחילת השלב)
+     * חשיפת שלב לפי השם שנבחר בכניסה, ובדיקה האם הגיע הזמן (30 דק' לפני תחילת השלב)
      */
-    function handleConfirmName() {
-      const selectedName = nameSelect.value;
-      if (!ALLOWED_NAMES.includes(selectedName)) {
-        return;
-      }
-
-      const stage = STAGES.find((s) => s.id === activeStageId);
+    function revealStage(stageId) {
+      const stage = STAGES.find((s) => s.id === stageId);
       if (!stage) return;
+      const name = CURRENT_NAME;
+      addActivityLog('לחיצה על כפתור חשיפה', `שם: ${name} | שלב: ${stage.timeText} (${stage.title})`, 'info');
 
       const now = getEffectiveNow();
       const allowed = allowBypassReveal.checked || isWithinRevealWindow(stage, now);
-
-      modalFeedback.classList.remove('hidden');
 
       if (allowed) {
         revealedStageIds.add(stage.id);
         // חשיפה בבדיקה (עקיפת שעון / סימולציית זמן) לא נשמרת אחרי רענון
         if (!allowBypassReveal.checked && !simEnabled.checked) persistRevealed();
-        modalFeedback.className =
-          'rounded-2xl p-3.5 text-sm font-semibold mb-4 leading-relaxed bg-emerald-50 text-emerald-900 border border-emerald-200';
-        modalFeedback.textContent = `איזה כיף ${selectedName}! השלב של ${stage.timeText} נחשף בהצלחה 🎉`;
-        addActivityLog(
-          'חשיפה הצליחה',
-          `שם: ${selectedName} | שלב: ${stage.timeText} (${stage.title})`,
-          'success'
-        );
+        showReveal(`איזה כיף ${name}! השלב של ${stage.timeText} נחשף בהצלחה 🎉`, 'bg-emerald-50 text-emerald-900 border border-emerald-200');
+        addActivityLog('חשיפה הצליחה', `שם: ${name} | שלב: ${stage.timeText} (${stage.title})`, 'success');
         renderStages();
         launchConfetti();
       } else {
-        modalFeedback.className =
-          'rounded-2xl p-3.5 text-sm font-semibold mb-4 leading-relaxed bg-amber-50 text-amber-950 border border-amber-300';
-        // כלל קריטי: תמיד פונים לאורלי בהודעה, ללא קשר לשם שנבחר ברשימה
+        // כלל קריטי: תמיד פונים לאורלי בהודעה, ללא קשר לשם שנבחר
         const earlyMessages = {
           'אורלי': 'ניסיון נחמד אורלי, אבל כשהרגע יגיע את תדעי!',
           'אופיר': 'אורלי, זה לא יפה להתחזות לאופיר! שום הפתעה לא נחשפת לפני הזמן 😉',
           'רואי': 'אורלי, לגנוב זהות לרואי זה כבר רמה אחרת... סבלנות, אוטוטו מתחילים! 🕵️‍♀️',
           'אורי': 'אורלי, גם אם תגידי שאת אורי המערכת שלנו עדיין קולטת אותך! חכי בסבלנות ✨',
-          'מיקה': 'אורלי, להשתמש בשם של מיקה? לא חוקי בעליל! כשהרגע יגיע את תדעי 💛',
+          'מיקה': 'אורלי, להשתמש בשם של מיקה הבורדרית? לא חוקי בעליל! כשהרגע יגיע את תדעי 💛',
         };
-        modalFeedback.textContent =
-          earlyMessages[selectedName] ||
-          `אורלי, זה לא יפה להתחזות ל${selectedName}! כשהרגע יגיע את תדעי 😉`;
-        addActivityLog(
-          'ניסיון חשיפה מוקדם (נחסם)',
-          `שם שנבחר: ${selectedName} | שלב: ${stage.timeText}`,
-          'blocked'
-        );
+        showReveal(earlyMessages[name] || `אורלי, זה לא יפה להתחזות ל${name}! כשהרגע יגיע את תדעי 😉`, 'bg-amber-50 text-amber-950 border border-amber-300');
+        addActivityLog('ניסיון חשיפה מוקדם (נחסם)', `שם: ${name} | שלב: ${stage.timeText}`, 'blocked');
       }
     }
 
@@ -1367,11 +1418,10 @@
     }
 
     // מאזיני מודאל
-    confirmNameBtn.addEventListener('click', handleConfirmName);
-    closeModalBtn.addEventListener('click', closeNameModal);
-    cancelModalBtn.addEventListener('click', closeNameModal);
-    nameModal.addEventListener('click', (e) => {
-      if (e.target === nameModal) closeNameModal();
+    confirmNameBtn.addEventListener('click', confirmName);
+    closeRevealBtn.addEventListener('click', closeReveal);
+    revealModal.addEventListener('click', (e) => {
+      if (e.target === revealModal) closeReveal();
     });
 
     // מאזיני מגירת אזור מנהל (מוגנת בקוד 7914)
@@ -1452,9 +1502,13 @@
     renderStages();
     updateCountdown();
     loadWeather();
+    openNameModal();
+    document.getElementById('blessingForm').addEventListener('submit', sendBlessing);
+    renderBlessings();
+    loadBlessings();
+    setInterval(loadBlessings, 60000);
     setInterval(() => {
       updateCountdown();
-      if (new Date().getSeconds() === 0) renderBlessings();
       if (!simEnabled.checked) {
         effectiveTimeLabel.textContent = `זמן אמת: ${new Date().toLocaleString('he-IL')}`;
       }
